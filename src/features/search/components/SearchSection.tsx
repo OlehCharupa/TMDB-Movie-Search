@@ -1,20 +1,48 @@
-import React from "react";
+import React, { useState, useRef } from "react";
+
+import { useClickOutside } from "../../../hooks/useClickOutside";
+import { useAutocomplete } from "../../../hooks/useAutocomplete";
+
 import SearchInput from "./SearchInput";
 import AutocompleteDropdown from "./AutocompleteDropdown";
+import type { Movie } from "../../../types/movie";
 
-interface SearchSectionProps {
+type SearchSectionProps = {
   query: string;
+  debouncedQuery: string;
   onChange: (value: string) => void;
 };
 
-const SearchSection: React.FC<SearchSectionProps> = ({ query, onChange }) => {
+const SearchSection: React.FC<SearchSectionProps> = ({ query, debouncedQuery, onChange }) => {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  const { items, isLoading } = useAutocomplete({ query: debouncedQuery })
+  useClickOutside(ref as React.RefObject<HTMLDivElement>, () => setIsOpen(false));
+
+  const handleSelect = (movie: Movie) => {
+    onChange(movie.title)
+    setIsOpen(false)
+  }
+
   return (
     <section className="bg-white/95 backdrop-blur-md rounded-2xl p-6 mb-8 shadow-lg border border-white/20 relative z-[100]">
-      <div className="relative max-w-xl mx-auto z-[10000]">
-        <SearchInput value={query} onChange={onChange} />
+      <div ref={ref} className="relative max-w-xl mx-auto z-[10000]">
+        <SearchInput
+          value={query}
+          onChange={(value) => {
+            onChange(value)
+            setIsOpen(true)
+          }} 
+          isLoading={isLoading}
+        />
 
-        {/* Поки що без логіки */}
-        <AutocompleteDropdown isOpen={false} items={[]} />
+        <AutocompleteDropdown
+          isOpen={isOpen}
+          items={items}
+          onSelect={handleSelect}
+          isLoading={isLoading}
+        />
       </div>
     </section>
   );

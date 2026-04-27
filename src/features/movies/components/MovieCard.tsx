@@ -1,5 +1,9 @@
 import React from "react";
+
+import { useGenres } from "../../../hooks/useGenres";
+
 import type { Movie } from "../../../types/movie";
+import GenresList from "../../../components/ui/GenresList";
 
 interface MovieCardProps {
   movie: Movie;
@@ -9,6 +13,8 @@ interface MovieCardProps {
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
 const MovieCard: React.FC<MovieCardProps> = ({ movie, onClick }) => {
+  const { genresMap } = useGenres();
+
   const year = movie.release_date
     ? new Date(movie.release_date).getFullYear()
     : "—";
@@ -16,7 +22,7 @@ const MovieCard: React.FC<MovieCardProps> = ({ movie, onClick }) => {
   return (
     <div
       onClick={() => onClick?.(movie)}
-      className="overflow-hidden transition bg-white shadow-md cursor-pointer rounded-xl hover:shadow-xl hover:-translate-y-1"
+      className="overflow-hidden transition-all bg-white shadow-md cursor-pointer rounded-xl duration-200 hover:shadow-xl hover:scale-[1.02] hover:-translate-y-1"
     >
       {/* Poster */}
       <div className="relative w-full h-[400px] bg-gray-200">
@@ -40,7 +46,7 @@ const MovieCard: React.FC<MovieCardProps> = ({ movie, onClick }) => {
 
       {/* Info */}
       <div className="p-4">
-        <h3 className="mb-1 text-lg font-semibold line-clamp-2">
+        <h3 className="mb-1 text-lg font-semibold sm:text-base line-clamp-2">
           {movie.title}
         </h3>
 
@@ -49,6 +55,11 @@ const MovieCard: React.FC<MovieCardProps> = ({ movie, onClick }) => {
         <p className="text-sm text-gray-600 line-clamp-3">
           {movie.overview || "No description available."}
         </p>
+
+        <GenresList
+          genreIds={movie.genre_ids}
+          genresMap={genresMap}
+        />
       </div>
     </div>
   );

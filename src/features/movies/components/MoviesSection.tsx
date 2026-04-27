@@ -4,29 +4,43 @@ import type { Movie } from "../../../types/movie";
 import MoviesGrid from "./MoviesGrid";
 import ResultsHeader from "./ResultsHeader";
 import EmptyState from "./EmptyState";
+import SkeletonGrid from "./SkeletonGrid";
+import Pagination from "./Pagination";
 
-interface MoviesSectionProps {
+type MoviesSectionProps = {
   movies: Movie[];
   total: number;
   loading: boolean;
+  currentPage: number;
+  totalPages: number;
+  isSearchResult: boolean;
+  onPageChange: (value: number) => void;
 };
 
 const MoviesSection: React.FC<MoviesSectionProps> = ({
   movies,
   total,
   loading,
+  currentPage,
+  totalPages,isSearchResult,
+  onPageChange,
 }) => {
   return (
-    <section className="p-6 border shadow-lg bg-white/95 backdrop-blur-md rounded-2xl border-white/20">
-      <ResultsHeader total={total} />
+    <section className="p-4 border shadow-lg sm:p-6 bg-white/95 backdrop-blur-md rounded-2xl border-white/20">
+      <ResultsHeader isSearchResult={isSearchResult} total={total} />
 
       {loading ? (
-        <div className="py-10 text-center">Loading...</div>
+        <SkeletonGrid />
       ) : movies.length === 0 ? (
         <EmptyState />
       ) : (
         <MoviesGrid movies={movies} />
       )}
+      <Pagination
+        page={currentPage}
+        totalPages={totalPages}
+        onChange={onPageChange}
+      />
     </section>
   );
 };

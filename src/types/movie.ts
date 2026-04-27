@@ -14,3 +14,8 @@ export type Movie = {
   video?: boolean;
   vote_count?: number;
 };
+
+export type Genre = {
+  id: number;
+  name: string;
+}
