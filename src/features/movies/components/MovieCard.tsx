@@ -4,20 +4,17 @@ import { useGenres } from "../../../hooks/useGenres";
 
 import type { Movie } from "../../../types/movie";
 import GenresList from "../../../components/ui/GenresList";
+import { getYear } from "../../../utils/movie";
+import { getImageUrl } from "../../../utils/image";
 
 interface MovieCardProps {
   movie: Movie;
   onClick?: (movie: Movie) => void;
 };
 
-const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
-
 const MovieCard: React.FC<MovieCardProps> = ({ movie, onClick }) => {
   const { genresMap } = useGenres();
-
-  const year = movie.release_date
-    ? new Date(movie.release_date).getFullYear()
-    : "—";
+  const year = getYear(movie.release_date)
 
   return (
     <div
@@ -28,7 +25,7 @@ const MovieCard: React.FC<MovieCardProps> = ({ movie, onClick }) => {
       <div className="relative w-full h-[400px] bg-gray-200">
         {movie.poster_path ? (
           <img
-            src={`${IMAGE_BASE_URL}${movie.poster_path}`}
+            src={getImageUrl(movie.poster_path, 'w500')}
             alt={movie.title}
             className="object-cover w-full h-full"
           />

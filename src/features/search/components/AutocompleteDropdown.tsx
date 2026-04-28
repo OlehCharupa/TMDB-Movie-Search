@@ -4,6 +4,8 @@ import { useGenres } from "../../../hooks/useGenres";
 
 import type { Movie } from "../../../types/movie";
 import GenresList from "../../../components/ui/GenresList";
+import { getYear } from "../../../utils/movie";
+import { getImageUrl } from "../../../utils/image";
 
 type AutocompleteDropdownProps = {
   isOpen: boolean;
@@ -11,8 +13,6 @@ type AutocompleteDropdownProps = {
   isLoading: boolean;
   onSelect: (movie: Movie) => void;
 };
-
-const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w92";
 
 const AutocompleteDropdown: React.FC<AutocompleteDropdownProps> = ({
   isOpen,
@@ -35,9 +35,7 @@ const AutocompleteDropdown: React.FC<AutocompleteDropdownProps> = ({
   return (
     <div className="absolute top-full left-0 right-0 bg-white rounded-xl shadow-lg max-h-72 overflow-y-auto mt-2 border border-purple-200 z-[10002]">
       {items.map((movie) => {
-        const year = movie.release_date
-          ? new Date(movie.release_date).getFullYear()
-          : "";
+        const year = getYear(movie.release_date)
 
         return (
           <div
@@ -48,7 +46,7 @@ const AutocompleteDropdown: React.FC<AutocompleteDropdownProps> = ({
             <div className="w-10 overflow-hidden bg-gray-200 rounded h-14 shrink-0">
               {movie.poster_path && (
                 <img
-                  src={`${IMAGE_BASE_URL}${movie.poster_path}`}
+                  src={getImageUrl(movie.poster_path, 'w92')}
                   alt={movie.title}
                   className="object-cover w-full h-full"
                 />

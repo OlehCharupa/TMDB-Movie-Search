@@ -13,7 +13,7 @@ type MoviesSectionProps = {
   loading: boolean;
   currentPage: number;
   totalPages: number;
-  isSearchResult: boolean;
+  isSearchMode: boolean;
   onPageChange: (value: number) => void;
 };
 
@@ -22,12 +22,13 @@ const MoviesSection: React.FC<MoviesSectionProps> = ({
   total,
   loading,
   currentPage,
-  totalPages,isSearchResult,
+  totalPages,
+  isSearchMode,
   onPageChange,
 }) => {
   return (
     <section className="p-4 border shadow-lg sm:p-6 bg-white/95 backdrop-blur-md rounded-2xl border-white/20">
-      <ResultsHeader isSearchResult={isSearchResult} total={total} />
+      <ResultsHeader isSearchMode={isSearchMode} total={total} />
 
       {loading ? (
         <SkeletonGrid />

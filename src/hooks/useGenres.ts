@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getGenres } from "../services/moviesApi";
 import type { Genre } from "../types/movie";
@@ -9,7 +10,10 @@ export const useGenres = () => {
     staleTime: 1000 * 60 * 60,
   });
 
-  const map = new Map(data?.map((g) => [g.id, g.name]));
+  const map = useMemo(
+  () => new Map(data?.map((g) => [g.id, g.name])),
+  [data]
+);
 
   return {
     genresMap: map,

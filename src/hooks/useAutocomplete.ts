@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { searchMovies } from "../services/moviesApi";
+import { UI } from "../constants";
 
 type AutocompleteParams = {
   query: string;
@@ -16,7 +17,7 @@ export const useAutocomplete = ({ query }: AutocompleteParams) => {
   });
 
   return {
-    items: data?.results.slice(0, 5) || [],
+    items: data?.results.slice(0, UI.AUTOCOMPLETE_LIMIT) || [],
     isLoading,
   };
 };

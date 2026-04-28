@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
 type PaginationProps = {
@@ -12,25 +12,24 @@ const Pagination: React.FC<PaginationProps> = ({
   totalPages,
   onChange,
 }) => {
+  const pages = useMemo(() => {
+  let start = Math.max(page - 2, 1);
+  let end = start + 4;
+
+  if (end > totalPages) {
+    end = totalPages;
+    start = Math.max(end - 4, 1);
+  }
+
+  const result = [];
+  for (let i = start; i <= end; i++) {
+    result.push(i);
+  }
+
+  return result;
+  }, [page, totalPages]);
+  
   if (totalPages <= 1) return null;
-
-  const getPages = () => {
-    const pages = [];
-
-    let start = Math.max(page - 2, 1);
-    let end = start + 4;
-
-    if (end > totalPages) {
-      end = totalPages;
-      start = Math.max(end - 4, 1);
-    }
-
-    for (let i = start; i <= end; i++) {
-      pages.push(i);
-    }
-
-    return pages;
-  };
 
   return (
     <div className="flex flex-wrap justify-center gap-2 mt-8">
@@ -42,7 +41,7 @@ const Pagination: React.FC<PaginationProps> = ({
         <FaArrowLeft color="inherit" />
       </button>
 
-      {getPages().map((p) => (
+      {pages.map((p) => (
         <button
           key={p}
           onClick={() => onChange(p)}

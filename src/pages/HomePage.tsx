@@ -8,15 +8,18 @@ import SearchSection from "../features/search/components/SearchSection";
 import MoviesSection from "../features/movies/components/MoviesSection";
 import { getPopularMovies, searchMovies } from "../services/moviesApi";
 import TopLoader from "../components/ui/TopLoader";
+import { SEARCH, UI } from "../constants";
 
 const HomePage: React.FC = () => {
   const [query, setQuery] = useState<string>('');
   const [page, setPage] = useState<number>(1);
-  const debouncedQuery = useDebounce(query, 500)
+  const debouncedQuery = useDebounce(query, UI.DEBOUNCE_DELAY);
+  const isSearchMode = debouncedQuery.length >= SEARCH.MIN_QUERY_LENGTH;
 
   const popularQuery = useQuery({
     queryKey: ["popular", page],
     queryFn: () => getPopularMovies(page),
+    refetchOnWindowFocus: false
   });
 
   const searchQuery = useQuery({
@@ -26,22 +29,23 @@ const HomePage: React.FC = () => {
         query: debouncedQuery,
         page: page,
       }),
-    enabled: !!debouncedQuery,
-    staleTime: 5 * 60 * 1000
+    enabled: !isSearchMode,
+    staleTime: 5 * 60 * 1000,
+    refetchOnWindowFocus: false,
   })
 
   const data =
-    debouncedQuery.length >= 2
+    isSearchMode
       ? searchQuery.data
       : popularQuery.data;
 
   const isLoading =
-    debouncedQuery.length >= 2
+    isSearchMode
       ? searchQuery.isLoading
       : popularQuery.isLoading;
 
   const isFetching =
-    debouncedQuery.length >= 2
+    isSearchMode
       ? searchQuery.isFetching
       : popularQuery.isFetching;
 
@@ -49,19 +53,19 @@ const HomePage: React.FC = () => {
     setQuery(value);
     setPage(1);
   };
-  const handlePageChange = (newPage: number) => {
-    if (newPage !== page) setPage(newPage);
-  };
+
+ const handlePageChange = (newPage: number) => {
+  setPage((prev) => (prev === newPage ? prev : newPage));
+};
 
   return (
     <div className="min-h-screen bg-black bg-gradient-to-br from-[#667eea] to-[#764ba2]">
       <div className="max-w-6xl p-4 mx-auto sm:p-8">
         <Header />
-
-        <SearchSection query={query} debouncedQuery={debouncedQuery} onChange={handleSearchChange} />
         <TopLoader isLoading={isFetching} />
+        <SearchSection query={query} debouncedQuery={debouncedQuery} onChange={handleSearchChange} />
         <MoviesSection
-          isSearchResult={debouncedQuery.length >= 2}
+          isSearchMode={isSearchMode}
           movies={data?.results || []}
           total={data?.total_results || 0}
           loading={isLoading}
