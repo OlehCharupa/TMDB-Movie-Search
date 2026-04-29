@@ -11,19 +11,27 @@ import TopLoader from "../components/ui/TopLoader";
 import { DEFAULT_FILTERS, SEARCH, UI } from "../constants";
 import type { Filters } from "../types/movie";
 import MovieModal from "../features/movies/components/MovieModal";
+import { getSearchHistory, saveSearchHistory } from "../utils/searchHistory";
 
 const HomePage: React.FC = () => {
   const [query, setQuery] = useState<string>('');
   const [page, setPage] = useState<number>(1);
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [selectedMovieId, setSelectedMovieId] = useState<number | null>(null);
+  const [history, setHistory] = useState<string[]>(() => getSearchHistory());
   const debouncedQuery = useDebounce(query, UI.DEBOUNCE_DELAY);
   const isSearchMode = debouncedQuery.length >= SEARCH.MIN_QUERY_LENGTH;
+  const hasFilters =
+    !!filters.year ||
+    !!filters.primaryReleaseYear ||
+    !!filters.region ||
+    filters.includeAdult ||
+    filters.language !== DEFAULT_FILTERS.language;
 
   const popularQuery = useQuery({
     queryKey: ["popular", page],
     queryFn: () => getPopularMovies(page),
-    refetchOnWindowFocus: false
+    refetchOnWindowFocus: false,
   });
 
   const searchQuery = useQuery({
@@ -34,7 +42,7 @@ const HomePage: React.FC = () => {
         page: page,
         ...filters
       }),
-    // enabled: !isSearchMode, !!!TODO
+    enabled: isSearchMode || (isSearchMode && hasFilters),
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
   })
@@ -57,6 +65,19 @@ const HomePage: React.FC = () => {
   const handleSearchChange = (value: string) => {
     setQuery(value);
     setPage(1);
+
+    if (value.length >= 2) {
+      saveSearchHistory(value);
+
+      setHistory((prev) => {
+        const updated = [
+          value,
+          ...prev.filter((q) => q !== value),
+        ].slice(0, 5);
+
+        return updated;
+      });
+    }
   };
 
   const handlePageChange = (newPage: number) => {
@@ -77,6 +98,7 @@ const HomePage: React.FC = () => {
             setFilters(newFilters);
             setPage(1);
           }}
+          history={history}
         />
         <MoviesSection
           isSearchMode={isSearchMode}
@@ -86,13 +108,13 @@ const HomePage: React.FC = () => {
           currentPage={page}
           totalPages={data?.total_pages || 1}
           onPageChange={handlePageChange}
-          onMovieClick={(movieid) => setSelectedMovieId(movieid)}
+          onMovieClick={(movieId) => setSelectedMovieId(movieId)}
         />
         <MovieModal
-  movieId={selectedMovieId}
-  onClose={() => setSelectedMovieId(null)}
-  language={filters.language}
-/>
+          movieId={selectedMovieId}
+          onClose={() => setSelectedMovieId(null)}
+          language={filters.language}
+        />
       </div>
     </div>
   );

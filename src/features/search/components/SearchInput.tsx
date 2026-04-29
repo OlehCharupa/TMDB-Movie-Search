@@ -19,6 +19,7 @@ const SearchInput: React.FC<SearchInputProps> = ({ value, isLoading = false, onC
         onChange={(e) => onChange(e.target.value)}
         placeholder="Search for movie..."
         className="w-full px-6 py-4 text-lg transition-all bg-white border-2 border-gray-200 outline-none max-w- rounded-xl focus:border-purple-500"
+        autoComplete="off"
       />
 
       <div className="absolute text-gray-400 -translate-y-1/2 right-4 top-1/2">

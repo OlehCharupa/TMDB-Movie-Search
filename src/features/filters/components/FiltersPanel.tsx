@@ -54,8 +54,8 @@ const FiltersPanel: React.FC<Props> = ({ filters, onChange }) => {
               onChange={(e) => handleFiltersChange({ language: e.target.value })}
               className="w-full h-12 px-4 text-sm transition-all bg-white border-2 border-gray-200 shadow-sm rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-200 focus:outline-none"
             >
-              {languageOptions.map((opt) => (
-                <option key={opt.languageCode} value={opt.languageCode}>
+              {languageOptions.map((opt, index) => (
+                <option key={`${opt.languageCode}-${index}`} value={opt.languageCode}>
                   {opt.countryLanguage}
                 </option>
               ))}
@@ -80,7 +80,7 @@ const FiltersPanel: React.FC<Props> = ({ filters, onChange }) => {
                 }
               }}
               className="w-full h-12 px-4 text-sm transition-all bg-white border-2 border-gray-200 shadow-sm rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-200 focus:outline-none"
-              placeholder="e.g. 2024"
+              placeholder="e.g. 2024 (1900-2030)"
             />
           </div>
 
@@ -103,7 +103,7 @@ const FiltersPanel: React.FC<Props> = ({ filters, onChange }) => {
               }
               }
               className="w-full h-12 px-4 text-sm transition-all bg-white border-2 border-gray-200 shadow-sm rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-200 focus:outline-none"
-              placeholder="e.g. 2024"
+              placeholder="e.g. 2024 (1900-2030)"
             />
           </div>
 
@@ -119,8 +119,8 @@ const FiltersPanel: React.FC<Props> = ({ filters, onChange }) => {
               className="w-full h-12 px-4 text-sm transition-all bg-white border-2 border-gray-200 shadow-sm rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-200 focus:outline-none"
             >
               <option value="">All Regions</option>
-              {languageOptions.map((opt) => (
-                <option key={opt.countryCode} value={opt.countryCode}>
+              {languageOptions.map((opt, index) => (
+                <option key={`${opt.countryCode}-${index}`} value={opt.countryCode}>
                   {opt.countryName}
                 </option>
               ))}

@@ -7,10 +7,12 @@ import SearchInput from "./SearchInput";
 import AutocompleteDropdown from "./AutocompleteDropdown";
 import type { Filters, Movie } from "../../../types/movie";
 import FiltersPanel from "../../filters/components/FiltersPanel";
+import SearchHistory from "./SearchHistory";
 
 type SearchSectionProps = {
   query: string;
   debouncedQuery: string;
+  history: string[];
   onChange: (value: string) => void;
   filters: Filters;
   onFiltersChange: (filters: Filters) => void;
@@ -20,11 +22,14 @@ const SearchSection: React.FC<SearchSectionProps> = ({
   query,
   debouncedQuery,
   filters,
+  history,
   onFiltersChange,
   onChange
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const ref = useRef<HTMLDivElement>(null);
+  const showHistory = query.length === 0;
+  const showAutocomplete = query.length >= 2;
 
   const { items, isLoading } = useAutocomplete({ query: debouncedQuery })
   useClickOutside(ref as React.RefObject<HTMLDivElement>, () => setIsOpen(false));
@@ -46,20 +51,27 @@ const SearchSection: React.FC<SearchSectionProps> = ({
           isLoading={isLoading}
         />
 
-        <AutocompleteDropdown
+        {showHistory && history.length > 0 && (
+          <SearchHistory
+            history={history}
+            onSelect={onChange}
+          />
+        )}
+
+        {showAutocomplete && (<AutocompleteDropdown
           isOpen={isOpen}
           items={items}
           onSelect={handleSelect}
           isLoading={isLoading}
-        />
+        />)}
 
 
       </div>
-        <div className="h-px my-4 bg-gray-300/50" />
-        <FiltersPanel
-          filters={filters}
-          onChange={onFiltersChange}
-        />
+      <div className="h-px my-4 bg-gray-300/50" />
+      <FiltersPanel
+        filters={filters}
+        onChange={onFiltersChange}
+      />
     </section>
   );
 };
