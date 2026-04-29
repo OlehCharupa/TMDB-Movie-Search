@@ -4,9 +4,9 @@ export type SearchMovieParams = {
   query: string;
   page?: number;
   language?: string;
-  include_adult?: boolean;
-  year?: number;
-  primary_release_year?: number;
+  includeAdult?: boolean;
+  year?: string;
+  primaryReleaseYear?: string;
   region?: string;
 };
 

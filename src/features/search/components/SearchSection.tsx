@@ -5,15 +5,24 @@ import { useAutocomplete } from "../../../hooks/useAutocomplete";
 
 import SearchInput from "./SearchInput";
 import AutocompleteDropdown from "./AutocompleteDropdown";
-import type { Movie } from "../../../types/movie";
+import type { Filters, Movie } from "../../../types/movie";
+import FiltersPanel from "../../filters/components/FiltersPanel";
 
 type SearchSectionProps = {
   query: string;
   debouncedQuery: string;
   onChange: (value: string) => void;
+  filters: Filters;
+  onFiltersChange: (filters: Filters) => void;
 };
 
-const SearchSection: React.FC<SearchSectionProps> = ({ query, debouncedQuery, onChange }) => {
+const SearchSection: React.FC<SearchSectionProps> = ({
+  query,
+  debouncedQuery,
+  filters,
+  onFiltersChange,
+  onChange
+}) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -33,7 +42,7 @@ const SearchSection: React.FC<SearchSectionProps> = ({ query, debouncedQuery, on
           onChange={(value) => {
             onChange(value)
             setIsOpen(true)
-          }} 
+          }}
           isLoading={isLoading}
         />
 
@@ -43,7 +52,14 @@ const SearchSection: React.FC<SearchSectionProps> = ({ query, debouncedQuery, on
           onSelect={handleSelect}
           isLoading={isLoading}
         />
+
+
       </div>
+        <div className="h-px my-4 bg-gray-300/50" />
+        <FiltersPanel
+          filters={filters}
+          onChange={onFiltersChange}
+        />
     </section>
   );
 };

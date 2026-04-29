@@ -4,7 +4,7 @@ import type { Movie } from "../../../types/movie";
 
 interface MoviesGridProps {
   movies: Movie[];
-  onMovieClick?: (movie: Movie) => void;
+  onMovieClick?: (movieId: number) => void;
 };
 
 const MoviesGrid: React.FC<MoviesGridProps> = ({ movies, onMovieClick }) => {

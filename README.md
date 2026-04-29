@@ -1,73 +1,210 @@
-# React + TypeScript + Vite
+# 🎬 TMDB Movie Search
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React application for searching and exploring movies using the TMDB API.
+Built with a focus on clean architecture, performance, and user experience.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
 
-## React Compiler
+### 🔍 Core Functionality
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* Movie search with debounce
+* Autocomplete suggestions while typing
+* Movies grid with responsive layout
+* Pagination with dynamic page range
+* Movie details modal (with full information)
+* Popular movies fallback on initial load
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 🎛 Advanced Filters
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* Language selection (dynamic from TMDB configuration)
+* Region filter (ISO countries)
+* Release year / Primary release year
+* Adult content toggle
+* Filters applied instantly with API sync
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### ⚡ UX & Performance
+
+* Debounced search input
+* Smart API fetching with caching
+* Loading states:
+
+  * top progress loader
+  * skeletons
+  * spinners
+* Smooth modal animations
+* Scroll lock handling for modal
+* Empty state with visual feedback
+
+---
+
+### 🧠 Additional Features
+
+* Genre mapping from TMDB API
+* Fully typed API layer (TypeScript)
+* Reusable utility functions
+* Clean separation of concerns
+* Ready for scaling
+
+---
+
+## 🛠 Tech Stack
+
+* **React** (with hooks)
+* **TypeScript**
+* **Vite**
+* **Tailwind CSS**
+* **Headless UI**
+* **React Query (@tanstack/react-query)**
+* **Axios**
+* **Husky + ESLint**
+
+---
+
+## 📦 Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/tmdb-movie-search.git
+cd tmdb-movie-search
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 2. Install dependencies
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
+
+---
+
+### 3. Setup environment variables
+
+Create a `.env` file:
+
+```env
+VITE_JWT=your_jwt_token
+```
+
+---
+
+### 4. Run development server
+
+```bash
+npm run dev
+```
+
+---
+
+### 5. Build project
+
+```bash
+npm run build
+```
+
+---
+
+## 🧠 Architectural Decisions
+
+### 1. React Query for Server State
+
+Used for:
+
+* API caching
+* request deduplication
+* background refetching
+
+---
+
+### 2. Feature-based Architecture
+
+Each domain (search, movies, filters) is isolated:
+
+* improves scalability
+* easier maintenance
+* better separation of logic
+
+---
+
+### 3. Custom Hooks
+
+Encapsulate logic:
+
+* `useDebounce`
+* `useMovieDetails`
+* config hooks
+
+---
+
+### 4. Controlled Components
+
+All inputs (search, filters) are fully controlled:
+
+* predictable behavior
+* easier debugging
+
+---
+
+### 5. Utilities Layer
+
+Reusable logic extracted:
+
+* image URL builder
+* date formatting
+* data mapping
+
+---
+
+## 🔥 API Integration
+
+The app uses TMDB API:
+
+* `/search/movie`
+* `/movie/{id}` (details)
+* `/movie/popular`
+* `/configuration/*` (languages, countries, genres)
+
+Optimized with:
+
+* query keys
+* caching strategies
+* minimal re-fetching
+
+---
+
+## 🎯 Additional Improvements
+
+* Dynamic language mapping (primary_translations + languages + countries)
+* Optimized pagination rendering
+* Modal UX with scroll lock and animations
+* Clean error handling patterns
+* Environment-based configuration
+
+---
+
+## 📸 Live Demo
+
+👉 https://tmdb-movie-search-nu.vercel.app/
+
+---
+
+## 📌 Notes
+
+This project was built as a technical assignment with focus on:
+
+* clean architecture
+* performance
+* production-ready patterns
+
+---
+
+## 👨‍💻 Author
+
+Developed by **Oleh Charupa**

@@ -9,7 +9,7 @@ import { getImageUrl } from "../../../utils/image";
 
 interface MovieCardProps {
   movie: Movie;
-  onClick?: (movie: Movie) => void;
+  onClick?: (movieId: number) => void;
 };
 
 const MovieCard: React.FC<MovieCardProps> = ({ movie, onClick }) => {
@@ -18,7 +18,7 @@ const MovieCard: React.FC<MovieCardProps> = ({ movie, onClick }) => {
 
   return (
     <div
-      onClick={() => onClick?.(movie)}
+      onClick={() => onClick?.(movie.id)}
       className="overflow-hidden transition-all bg-white shadow-md cursor-pointer rounded-xl duration-200 hover:shadow-xl hover:scale-[1.02] hover:-translate-y-1"
     >
       {/* Poster */}
