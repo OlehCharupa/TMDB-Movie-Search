@@ -62,6 +62,16 @@ const HomePage: React.FC = () => {
       ? searchQuery.isFetching
       : popularQuery.isFetching;
 
+      const isError =
+  isSearchMode
+    ? searchQuery.isError
+    : popularQuery.isError;
+
+const refetch =
+  isSearchMode
+    ? searchQuery.refetch
+    : popularQuery.refetch;
+
   const handleSearchChange = (value: string) => {
     setQuery(value);
     setPage(1);
@@ -109,6 +119,8 @@ const HomePage: React.FC = () => {
           totalPages={data?.total_pages || 1}
           onPageChange={handlePageChange}
           onMovieClick={(movieId) => setSelectedMovieId(movieId)}
+          isError={isError}
+  onRetry={refetch}
         />
         <MovieModal
           movieId={selectedMovieId}

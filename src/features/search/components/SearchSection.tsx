@@ -27,8 +27,9 @@ const SearchSection: React.FC<SearchSectionProps> = ({
   onChange
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isFocused, setIsFocused] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const showHistory = query.length === 0;
+  const showHistory = isFocused && query.length === 0 && history.length > 0;
   const showAutocomplete = query.length >= 2;
 
   const { items, isLoading } = useAutocomplete({ query: debouncedQuery })
@@ -49,6 +50,7 @@ const SearchSection: React.FC<SearchSectionProps> = ({
             setIsOpen(true)
           }}
           isLoading={isLoading}
+          onFocus={setIsFocused}
         />
 
         {showHistory && history.length > 0 && (

@@ -37,7 +37,7 @@ const MovieCard: React.FC<MovieCardProps> = ({ movie, onClick }) => {
 
         {/* Rating */}
         <div className="absolute px-2 py-1 text-sm font-semibold text-white bg-purple-600 rounded-md top-2 right-2">
-          {movie.vote_average.toFixed(1)}
+          {movie?.vote_average?.toFixed(1) || 0.0}
         </div>
       </div>
 

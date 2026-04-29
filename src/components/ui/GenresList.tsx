@@ -6,9 +6,11 @@ type GenresListProps = {
 };
 
 const GenresList: React.FC<GenresListProps> = ({
-  genreIds,
+  genreIds = [],
   genresMap,
 }) => {
+  if (genreIds.length === 0) return null;
+  
   const names = genreIds
     .map((id) => genresMap.get(id))
     .filter(Boolean);

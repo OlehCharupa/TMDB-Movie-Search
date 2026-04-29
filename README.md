@@ -1,7 +1,7 @@
 # 🎬 TMDB Movie Search
 
 A modern React application for searching and exploring movies using the TMDB API.
-Built with a focus on clean architecture, performance, and user experience.
+Focused on clean architecture, performance, and production-ready UX.
 
 ---
 
@@ -10,84 +10,96 @@ Built with a focus on clean architecture, performance, and user experience.
 ### 🔍 Core Functionality
 
 * Movie search with debounce
-* Autocomplete suggestions while typing
+* Autocomplete suggestions
 * Movies grid with responsive layout
 * Pagination with dynamic page range
-* Movie details modal (with full information)
-* Popular movies fallback on initial load
+* Movie details modal
+* Popular movies on initial load
 
 ---
 
 ### 🎛 Advanced Filters
 
-* Language selection (dynamic from TMDB configuration)
-* Region filter (ISO countries)
-* Release year / Primary release year
+* Language (dynamic from TMDB configuration)
+* Region (ISO countries)
+* Release year & primary release year
 * Adult content toggle
-* Filters applied instantly with API sync
+* Filters trigger API requests automatically
 
 ---
 
 ### ⚡ UX & Performance
 
 * Debounced search input
-* Smart API fetching with caching
+* Conditional rendering (history vs autocomplete)
+* Smart API caching via React Query
 * Loading states:
 
-  * top progress loader
-  * skeletons
-  * spinners
+  * top progress bar
+  * spinner
 * Smooth modal animations
-* Scroll lock handling for modal
-* Empty state with visual feedback
+* Scroll lock for modal (no background scroll)
+* Empty state UI
 
 ---
 
 ### 🧠 Additional Features
 
+* Search history (localStorage, deduplicated, limited)
 * Genre mapping from TMDB API
 * Fully typed API layer (TypeScript)
-* Reusable utility functions
-* Clean separation of concerns
-* Ready for scaling
+* Reusable utilities
+* Error handling (API + UI)
+
+---
+
+## 🧪 Testing
+
+Basic unit tests implemented using:
+
+* useDebounce hook
+* utility functions
+* UI components (SearchHistory)
+
+Run tests:
+
+```bash
+npm run test
+```
+
+---
+
+## 💥 Error Handling
+
+* API errors handled via React Query (`isError`, retry button)
+* Global React Error Boundary for runtime errors
 
 ---
 
 ## 🛠 Tech Stack
 
-* **React** (with hooks)
-* **TypeScript**
-* **Vite**
-* **Tailwind CSS**
-* **Headless UI**
-* **React Query (@tanstack/react-query)**
-* **Axios**
-* **Husky + ESLint**
+* React + TypeScript
+* Vite
+* Tailwind CSS
+* Headless UI
+* @tanstack/react-query
+* Axios
+* Vitest + React Testing Library
+* Husky + ESLint
 
 ---
 
 ## 📦 Installation & Setup
 
-### 1. Clone the repository
-
 ```bash
 git clone https://github.com/YOUR_USERNAME/tmdb-movie-search.git
 cd tmdb-movie-search
-```
-
----
-
-### 2. Install dependencies
-
-```bash
 npm install
 ```
 
 ---
 
-### 3. Setup environment variables
-
-Create a `.env` file:
+### Environment variables
 
 ```env
 VITE_JWT=your_jwt_token
@@ -95,7 +107,7 @@ VITE_JWT=your_jwt_token
 
 ---
 
-### 4. Run development server
+### Run project
 
 ```bash
 npm run dev
@@ -103,7 +115,7 @@ npm run dev
 
 ---
 
-### 5. Build project
+### Build
 
 ```bash
 npm run build
@@ -113,79 +125,24 @@ npm run build
 
 ## 🧠 Architectural Decisions
 
-### 1. React Query for Server State
-
-Used for:
-
-* API caching
-* request deduplication
-* background refetching
-
----
-
-### 2. Feature-based Architecture
-
-Each domain (search, movies, filters) is isolated:
-
-* improves scalability
-* easier maintenance
-* better separation of logic
-
----
-
-### 3. Custom Hooks
-
-Encapsulate logic:
-
-* `useDebounce`
-* `useMovieDetails`
-* config hooks
-
----
-
-### 4. Controlled Components
-
-All inputs (search, filters) are fully controlled:
-
-* predictable behavior
-* easier debugging
-
----
-
-### 5. Utilities Layer
-
-Reusable logic extracted:
-
-* image URL builder
-* date formatting
-* data mapping
+* React Query for server state and caching
+* Feature-based modular structure
+* Custom hooks for reusable logic
+* Controlled inputs for predictability
+* Separation of UI and business logic
 
 ---
 
 ## 🔥 API Integration
 
-The app uses TMDB API:
+Used endpoints:
 
 * `/search/movie`
-* `/movie/{id}` (details)
+* `/movie/{id}`
 * `/movie/popular`
-* `/configuration/*` (languages, countries, genres)
+* `/configuration/*`
 
-Optimized with:
-
-* query keys
-* caching strategies
-* minimal re-fetching
-
----
-
-## 🎯 Additional Improvements
-
-* Dynamic language mapping (primary_translations + languages + countries)
-* Optimized pagination rendering
-* Modal UX with scroll lock and animations
-* Clean error handling patterns
-* Environment-based configuration
+Optimized via query keys and caching strategy.
 
 ---
 
@@ -195,16 +152,6 @@ Optimized with:
 
 ---
 
-## 📌 Notes
-
-This project was built as a technical assignment with focus on:
-
-* clean architecture
-* performance
-* production-ready patterns
-
----
-
 ## 👨‍💻 Author
 
-Developed by **Oleh Charupa**
+Oleg Charupa
