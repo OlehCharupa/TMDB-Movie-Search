@@ -21,3 +21,5 @@ export const DEFAULT_FILTERS: Filters = {
   region: "",
   includeAdult: false,
 };
+
+export const CURRENT_YEAR = new Date().getFullYear();

@@ -1,7 +1,12 @@
-import React, { useCallback, useState } from "react";
-import type { Filters } from "../../../types/movie";
-import { DEFAULT_FILTERS } from "../../../constants";
+import React, { useCallback, useEffect, useState } from "react";
+
 import { useLanguageOptions } from "../../../hooks/useLanguageOptions";
+import { useDebounce } from "../../../hooks/useDebounce";
+
+import type { Filters } from "../../../types/movie";
+import { CURRENT_YEAR, DEFAULT_FILTERS } from "../../../constants";
+import { isValidYear } from "../../../utils/validation";
+import FilterInput from "./FilterInput";
 
 type Props = {
   filters: Filters;
@@ -11,15 +16,34 @@ type Props = {
 const FiltersPanel: React.FC<Props> = ({ filters, onChange }) => {
   const [isOpen, setIsOpen] = useState(false);
   const languageOptions = useLanguageOptions();
+  const [localFilters, setLocalFilters] = useState(filters);
 
-  const handleFiltersChange = useCallback(
-    (newFilters: Partial<Filters>) => {
-      onChange({ ...filters, ...newFilters });
-    },
-    [filters, onChange]
-  );
+  const debouncedFilters = useDebounce(localFilters, 500);
 
-  const handleReset = useCallback(() => onChange(DEFAULT_FILTERS), [onChange]);
+  useEffect(() => {
+    const valid =
+      isValidYear(debouncedFilters.year) &&
+      isValidYear(debouncedFilters.primaryReleaseYear);
+
+    if (valid) {
+      onChange(debouncedFilters);
+    }
+  }, [debouncedFilters, onChange]);
+
+  const updateFilter = <K extends keyof Filters>(
+    key: K,
+    value: Filters[K]
+  ) => {
+    setLocalFilters((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+
+const handleReset = useCallback(() => {
+  setLocalFilters(DEFAULT_FILTERS);
+  onChange(DEFAULT_FILTERS);
+}, [onChange]);
 
   return (
     <div className="mb-4 transition ">
@@ -37,9 +61,8 @@ const FiltersPanel: React.FC<Props> = ({ filters, onChange }) => {
 
       {/* Content */}
       <div
-        className={`overflow-hidden transition-all duration-1000 ${
-          isOpen ? "max-h-480px opacity-100" : "max-h-0 opacity-0"
-        }`}
+        className={`overflow-hidden transition-all duration-1000 ${isOpen ? "max-h-480px opacity-100" : "max-h-0 opacity-0"
+          }`}
       >
         <div className="grid grid-cols-1 gap-4 p-4 mt-4 rounded-xl sm:grid-cols-2 md:grid-cols-3">
 
@@ -51,7 +74,7 @@ const FiltersPanel: React.FC<Props> = ({ filters, onChange }) => {
             <select
               id="language"
               value={filters.language || "en-US"}
-              onChange={(e) => handleFiltersChange({ language: e.target.value })}
+              onChange={(e) => updateFilter("language", e.target.value)}
               className="w-full h-12 px-4 text-sm transition-all bg-white border-2 border-gray-200 shadow-sm rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-200 focus:outline-none"
             >
               {languageOptions.map((opt, index) => (
@@ -63,49 +86,34 @@ const FiltersPanel: React.FC<Props> = ({ filters, onChange }) => {
           </div>
 
           {/* Primary Release Year */}
-          <div>
-            <label className="block mb-1 text-sm font-medium">
-              Release Year
-            </label>
-            <input
-              id="primaryReleaseYear"
-              type="number"
-              min="1900"
-              max="2030"
-              value={filters.primaryReleaseYear || ""}
-              onChange={(e) => {
-                const value = e.target.value;
-                if (value === "" || /^\d{4}$/.test(value)) {
-                  handleFiltersChange({ primaryReleaseYear: value });
-                }
-              }}
-              className="w-full h-12 px-4 text-sm transition-all bg-white border-2 border-gray-200 shadow-sm rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-200 focus:outline-none"
-              placeholder="e.g. 2024 (1900-2030)"
-            />
-          </div>
+          <FilterInput
+            label="Release Year"
+            type="number"
+            value={localFilters.primaryReleaseYear || ""}
+            onChange={(e) =>
+              updateFilter("primaryReleaseYear", e.target.value)
+            }
+            error={
+              !isValidYear(localFilters.primaryReleaseYear)
+                ? `Year must be between 1900 and ${CURRENT_YEAR}`
+                : undefined
+            }
+          />
 
           {/* Year */}
-          <div>
-            <label className="block mb-1 text-sm font-medium">
-              Year
-            </label>
-            <input
-              id="year"
-              type="number"
-              min="1900"
-              max="2030"
-              value={filters.year || ""}
-              onChange={(e) => {
-                const value = e.target.value;
-                if (value === "" || /^\d{4}$/.test(value)) {
-                  handleFiltersChange({ year: value });
-                }
-              }
-              }
-              className="w-full h-12 px-4 text-sm transition-all bg-white border-2 border-gray-200 shadow-sm rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-200 focus:outline-none"
-              placeholder="e.g. 2024 (1900-2030)"
-            />
-          </div>
+          <FilterInput
+            label="Year"
+            type="number"
+            value={localFilters.year || ""}
+            onChange={(e) =>
+              updateFilter("year", e.target.value)
+            }
+            error={
+              !isValidYear(localFilters.year)
+                ? `Year must be between 1900 and ${CURRENT_YEAR}`
+                : undefined
+            }
+          />
 
           {/* Region */}
           <div>
@@ -115,7 +123,7 @@ const FiltersPanel: React.FC<Props> = ({ filters, onChange }) => {
             <select
               id="region"
               value={filters.region || ""}
-              onChange={(e) => handleFiltersChange({ region: e.target.value })}
+              onChange={(e) => updateFilter("region", e.target.value)}
               className="w-full h-12 px-4 text-sm transition-all bg-white border-2 border-gray-200 shadow-sm rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-200 focus:outline-none"
             >
               <option value="">All Regions</option>
@@ -138,7 +146,7 @@ const FiltersPanel: React.FC<Props> = ({ filters, onChange }) => {
                 id="includeAdult"
                 checked={!!filters.includeAdult}
                 className="w-5 h-5 cursor-pointer accent-purple-500"
-                onChange={(e) => handleFiltersChange({ includeAdult: e.target.checked })}
+                onChange={(e) => updateFilter("includeAdult", e.target.checked)}
               />
               <label htmlFor="includeAdult" className="cursor-pointer">Include Adult Content</label>
             </div>

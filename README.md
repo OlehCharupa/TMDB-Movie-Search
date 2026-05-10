@@ -92,7 +92,7 @@ npm run test
 ## 📦 Installation & Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/tmdb-movie-search.git
+git clone https://github.com/OlehCharupa/TMDB-Movie-Search.git
 cd tmdb-movie-search
 npm install
 ```
